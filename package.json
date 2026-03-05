@@ -1,0 +1,102 @@
+{
+  "name": "devtools-hub",
+  "displayName": "DevTools Hub",
+  "description": "VS Code extension for building and deploying FormFlow projects (Angular & ASP.NET Core) with full DevOps support",
+  "version": "3.0.6",
+  "publisher": "devtools",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other", "Visualization"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [{
+        "id": "devtools-sidebar",
+        "title": "DevTools Hub",
+        "icon": "$(tools)"
+      }]
+    },
+    "views": {
+      "devtools-sidebar": [{
+        "type": "webview",
+        "id": "devtools.dashboard",
+        "name": "DevTools Hub"
+      }]
+    },
+    "commands": [
+      { "command": "devtools.buildSpa", "title": "Build Angular (SPA)", "icon": "$(browser)" },
+      { "command": "devtools.serveSpa", "title": "Serve Angular (SPA)", "icon": "$(run)" },
+      { "command": "devtools.buildSpaDocker", "title": "Build SPA Docker", "icon": "$(docker)" },
+      { "command": "devtools.pushSpaDocker", "title": "Push SPA Docker", "icon": "$(cloud-upload)" },
+      { "command": "devtools.buildApi", "title": "Build API", "icon": "$(server)" },
+      { "command": "devtools.publishApi", "title": "Publish API", "icon": "$(package)" },
+      { "command": "devtools.buildApiDocker", "title": "Build API Docker", "icon": "$(docker)" },
+      { "command": "devtools.pushApiDocker", "title": "Push API Docker", "icon": "$(cloud-upload)" },
+      { "command": "devtools.dockerUp", "title": "Docker Compose Up", "icon": "$(play)" },
+      { "command": "devtools.dockerDown", "title": "Docker Compose Down", "icon": "$(stop)" },
+      { "command": "devtools.dockerRestart", "title": "Docker Compose Restart", "icon": "$(sync)" },
+      { "command": "devtools.dockerLogs", "title": "Docker Compose Logs", "icon": "$(file-text)" },
+      { "command": "devtools.dockerBuild", "title": "Docker Compose Build", "icon": "$(build)" },
+      { "command": "devtools.openTerminal", "title": "Open Terminal", "icon": "$(terminal)" },
+      { "command": "devtools.openExplorer", "title": "Open in Explorer", "icon": "$(folder-opened)" },
+      { "command": "devtools.openPackageJson", "title": "Open package.json", "icon": "$(json)" },
+      { "command": "devtools.openCsproj", "title": "Open .csproj", "icon": "$(csharp)" },
+      { "command": "devtools.gitStatus", "title": "Git Status", "icon": "$(git-branch)" },
+      { "command": "devtools.gitPull", "title": "Git Pull", "icon": "$(git-pull-request)" },
+      { "command": "devtools.gitPush", "title": "Git Push", "icon": "$(git-push)" },
+      { "command": "devtools.gitFetch", "title": "Git Fetch", "icon": "$(git-fetch)" },
+      { "command": "devtools.gitAdd", "title": "Git Add All", "icon": "$(add)" },
+      { "command": "devtools.gitCommit", "title": "Git Commit", "icon": "$(git-commit)" },
+      { "command": "devtools.gitLog", "title": "Git Log", "icon": "$(history)" },
+      { "command": "devtools.gitCreateBranch", "title": "Create Branch", "icon": "$(git-branch-create)" },
+      { "command": "devtools.dbMigrations", "title": "Run Migrations", "icon": "$(database)" },
+      { "command": "devtools.dbAddMigration", "title": "Add Migration", "icon": "$(add)" },
+      { "command": "devtools.dbUpdate", "title": "Update Database", "icon": "$(sync)" },
+      { "command": "devtools.dbSeed", "title": "Seed Database", "icon": "$(seed)" },
+      { "command": "devtools.dbSchema", "title": "View Schema", "icon": "$(list-tree)" },
+      { "command": "devtools.dbBackup", "title": "Backup DB", "icon": "$(save)" },
+      { "command": "devtools.dbRestore", "title": "Restore DB", "icon": "$(folder-opened)" },
+      { "command": "devtools.buildAll", "title": "Build All", "icon": "$(build)" },
+      { "command": "devtools.startAll", "title": "Start All", "icon": "$(play)" },
+      { "command": "devtools.stopAll", "title": "Stop All", "icon": "$(stop)" },
+      { "command": "devtools.restartAll", "title": "Restart All", "icon": "$(sync)" },
+      { "command": "devtools.checkHealth", "title": "Health Check", "icon": "$(heart)" },
+      { "command": "devtools.npmInstall", "title": "NPM Install", "icon": "$(add)" },
+      { "command": "devtools.npmUpdate", "title": "NPM Update", "icon": "$(arrow-up)" },
+      { "command": "devtools.npmOutdated", "title": "NPM Outdated", "icon": "$(alert)" },
+      { "command": "devtools.npmAudit", "title": "NPM Audit", "icon": "$(shield)" },
+      { "command": "devtools.npmClean", "title": "NPM Clean Install", "icon": "$(trash)" },
+      { "command": "devtools.npmScripts", "title": "NPM Scripts", "icon": "$(list-unordered)" }
+    ],
+    "configuration": {
+      "title": "DevTools Hub",
+      "properties": {
+        "devtools.spaPath": { "type": "string", "default": "./FormFlow-SPA", "description": "Path to Angular SPA project" },
+        "devtools.apiPath": { "type": "string", "default": "./FormFlow-API", "description": "Path to ASP.NET Core API project" },
+        "devtools.dockerPath": { "type": "string", "default": "./FormFlow-API", "description": "Path to Docker compose directory" },
+        "devtools.nodePath": { "type": "string", "default": "node", "description": "Node.js executable path" },
+        "devtools.dotnetPath": { "type": "string", "default": "dotnet", "description": ".NET CLI executable path" },
+        "devtools.dockerPathExecutable": { "type": "string", "default": "docker", "description": "Docker executable path" },
+        "devtools.spaDockerTag": { "type": "string", "default": "formflow/spa:latest", "description": "SPA Docker image tag" },
+        "devtools.apiDockerTag": { "type": "string", "default": "formflow/api:latest", "description": "API Docker image tag" }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "node ./out/test/runTest.js",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.3",
+    "vsce": "^2.15.0"
+  },
+  "keywords": ["formflow", "angular", "aspnetcore", "spa", "api", "build", "deploy", "docker", "git", "database"],
+  "license": "MIT"
+}
